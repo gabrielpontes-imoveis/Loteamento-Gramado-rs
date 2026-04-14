@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loteamento Privativo em Gramado · Mato Queimado</title>
+  <meta name="description" content="38 terrenos exclusivos em Gramado. Mais de 22 mil m² de mata nativa preservada. A partir de 800 m².">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── RESET ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark:       #0C1A10;
+      --dark-2:     #152119;
+      --green:      #2A4A30;
+      --cream:      #F5F0E8;
+      --cream-2:    #EDE8DF;
+      --gold:       #C8A96E;
+      --gold-light: #D8C08E;
+      --muted:      #7A9080;
+      --white:      #FAFAF7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    /* ─── UTILITÁRIOS ─── */
+    .serif { font-family: 'Cormorant Garamond', serif; }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 200;
+      padding: 1.6rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(12, 26, 16, 0.93);
+      backdrop-filter: blur(12px);
+      padding: 1rem 3.5rem;
+    }
+    .nav-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.85;
+    }
+    .nav-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream);
+      border: 1px solid rgba(245, 240, 232, 0.35);
+      padding: 0.65rem 1.5rem;
+      text-decoration: none;
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+    }
+    .nav-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--dark);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 680px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background: url('./fotos-folia/rhead-celular.png') center 40% / cover no-repeat;
+      transform: scale(1.06);
+      will-change: transform;
+    }
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(12,26,16,0.15) 0%,
+        rgba(12,26,16,0.05) 35%,
+        rgba(12,26,16,0.65) 70%,
+        rgba(12,26,16,0.92) 100%
+      );
+    }
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      padding: 0 3.5rem 5.5rem;
+      max-width: 860px;
+    }
+    .hero__eyebrow {
+      display: block;
+      font-size: 0.62rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.8rem;
+    }
+    .hero__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 7.5vw, 6.4rem);
+      font-weight: 300;
+      line-height: 1.04;
+      color: var(--cream);
+      margin-bottom: 2rem;
+    }
+    .hero__title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .hero__sub {
+      font-size: 0.87rem;
+      line-height: 1.8;
+      color: rgba(245,240,232,0.65);
+      max-width: 440px;
+      letter-spacing: 0.02em;
+    }
+    .hero__scroll {
+      position: absolute;
+      right: 3.5rem;
+      bottom: 2rem;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(245,240,232,0.45);
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+    .hero__scroll-line {
+      width: 1px;
+      height: 56px;
+      background: linear-gradient(to bottom, rgba(245,240,232,0.45), transparent);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 0.35; }
+      50%      { opacity: 1; }
+    }
+
+    /* ─── STRIP ─── */
+    .strip {
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(200,169,110,0.12);
+    }
+    .strip__item {
+      padding: 2.8rem 2rem;
+      text-align: center;
+      border-right: 1px solid rgba(200,169,110,0.12);
+    }
+    .strip__item:last-child { border-right: none; }
+    .strip__num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .strip__label {
+      display: block;
+      font-size: 0.64rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.55rem;
+    }
+
+    /* ─── MANIFESTO ─── */
+    .manifesto {
+      background: var(--dark);
+      padding: 9rem 3.5rem;
+      display: flex;
+      justify-content: center;
+      border-top: 1px solid rgba(200,169,110,0.08);
+    }
+    .manifesto__text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 4vw, 3.3rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.45;
+      max-width: 800px;
+      text-align: center;
+    }
+    .manifesto__text em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    /* ─── LABEL PADRÃO ─── */
+    .label {
+      display: block;
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+    }
+
+    /* ─── O LUGAR ─── */
+    .lugar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 78vh;
+    }
+    .lugar__img {
+      overflow: hidden;
+      position: relative;
+    }
+    .lugar__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .lugar__img:hover img { transform: scale(1.03); }
+    .lugar__body {
+      background: var(--cream);
+      padding: 7rem 5.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .lugar__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.18;
+      color: var(--dark);
+      margin-bottom: 2rem;
+    }
+    .lugar__title em { font-style: italic; color: var(--green); }
+    .lugar__text {
+      font-size: 0.88rem;
+      line-height: 1.85;
+      color: #4a4a4a;
+      margin-bottom: 2.8rem;
+      max-width: 400px;
+    }
+    .lugar__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .lugar__list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.83rem;
+      color: var(--dark);
+      line-height: 1.4;
+    }
+    .lugar__list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 22px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* ─── ESPAÇOS ─── */
+    .espacos {
+      background: var(--dark-2);
+      padding: 8rem 3.5rem;
+    }
+    .espacos__head {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+    .espacos__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.18;
+    }
+    .espacos__title em { font-style: italic; color: var(--gold); }
+    .espacos__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(200,169,110,0.08);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .espaco {
+      background: var(--dark-2);
+      padding: 2.5rem 2rem;
+      transition: background 0.28s;
+    }
+    .espaco:hover { background: #0e1c13; }
+    .espaco__n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: rgba(200,169,110,0.18);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .espaco__name {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+    .espaco__desc {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ─── GALERIA ─── */
+    .galeria {
+      background: var(--cream-2);
+      padding: 6.5rem 0 6rem;
+      overflow: hidden;
+    }
+    .galeria__head {
+      padding: 0 3.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .galeria__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+      font-weight: 300;
+      color: var(--dark);
+    }
+    .galeria__scroll {
+      display: flex;
+      gap: 0.8rem;
+      padding: 0 3.5rem;
+      overflow-x: auto;
+      cursor: grab;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      user-select: none;
+    }
+    .galeria__scroll::-webkit-scrollbar { display: none; }
+    .galeria__scroll:active { cursor: grabbing; }
+    .galeria__item {
+      flex-shrink: 0;
+      width: clamp(260px, 44vw, 520px);
+      height: 360px;
+      overflow: hidden;
+    }
+    .galeria__item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+      pointer-events: none;
+    }
+    .galeria__item:hover img { transform: scale(1.04); }
+
+    /* ─── INFRAESTRUTURA ─── */
+    .infra {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 70vh;
+    }
+    .infra__img {
+      overflow: hidden;
+      position: relative;
+      order: 2;
+    }
+    .infra__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .infra__body {
+      background: var(--cream);
+      padding: 7rem 5.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      order: 1;
+    }
+    .infra__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      color: var(--dark);
+      line-height: 1.18;
+      margin-bottom: 1.8rem;
+    }
+    .infra__title em { font-style: italic; color: var(--green); }
+    .infra__text {
+      font-size: 0.87rem;
+      line-height: 1.85;
+      color: #555;
+      margin-bottom: 3rem;
+      max-width: 380px;
+    }
+    .progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+    .prog__head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.45rem;
+    }
+    .prog__name {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dark);
+    }
+    .prog__pct {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+    .prog__bar {
+      height: 1px;
+      background: rgba(12,26,16,0.12);
+      position: relative;
+    }
+    .prog__fill {
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%;
+      background: var(--gold);
+      width: 0;
+      transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .prog__fill.go { width: var(--w); }
+
+    /* ─── VALORIZAÇÃO ─── */
+    .valorizacao {
+      background: var(--dark);
+      padding: 9rem 3.5rem;
+      text-align: center;
+      border-top: 1px solid rgba(200,169,110,0.08);
+    }
+    .val__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.18;
+      margin-bottom: 1.5rem;
+    }
+    .val__title em { font-style: italic; color: var(--gold); }
+    .val__sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 5rem;
+      line-height: 1.8;
+    }
+    .val__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 860px;
+      margin: 0 auto 3rem;
+    }
+    .val__card {
+      padding: 2.8rem 2rem;
+      border: 1px solid rgba(200,169,110,0.14);
+      position: relative;
+    }
+    .val__card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 2.5rem;
+      height: 1px;
+      background: var(--gold);
+    }
+    .val__num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.6rem;
+    }
+    .val__desc {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .val__note {
+      font-size: 0.64rem;
+      color: rgba(122,144,128,0.5);
+    }
+
+    /* ─── IMPLANTAÇÃO ─── */
+    .implantacao {
+      background: var(--cream-2);
+      padding: 8rem 3.5rem;
+    }
+    .implantacao__inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .implantacao__head {
+      margin-bottom: 3.5rem;
+    }
+    .implantacao__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+    .implantacao__sub {
+      font-size: 0.85rem;
+      color: #666;
+      max-width: 440px;
+      line-height: 1.75;
+    }
+    .planta {
+      background: #fff;
+      padding: 2.5rem;
+      box-shadow: 0 24px 64px rgba(12,26,16,0.1);
+    }
+    .planta img { width: 100%; }
+    .lotes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .lote-tag {
+      padding: 1.2rem 1.6rem;
+      border: 1px solid rgba(12,26,16,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+    }
+    .lote-tag__size {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--dark);
+    }
+    .lote-tag__label {
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* ─── CONTATO ─── */
+    .contato-wrap {
+      background: var(--dark);
+    }
+    .contato {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 8rem 3.5rem;
+    }
+    .contato__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.18;
+      margin-bottom: 1.5rem;
+    }
+    .contato__title em { font-style: italic; color: var(--gold); }
+    .contato__text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+    }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1.05rem 2rem;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: background 0.25s, color 0.25s;
+    }
+    .wa-btn:hover { background: var(--gold); color: var(--dark); }
+    .wa-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+
+    /* ─── MAPA ─── */
+    .mapa-section {
+      background: var(--dark);
+      padding: 8rem 3.5rem;
+    }
+    .mapa-section__inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .mapa-section__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .mapa-section__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.18;
+    }
+    .mapa-section__title em { font-style: italic; color: var(--gold); }
+    .mapa-section__sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-width: 320px;
+      line-height: 1.75;
+      text-align: right;
+    }
+    .mapa-img {
+      width: 100%;
+      display: block;
+      border: 1px solid rgba(200,169,110,0.12);
+    }
+    .mapa-tags {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .mapa-tag {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid rgba(200,169,110,0.15);
+      padding: 0.55rem 1rem;
+    }
+    .mapa-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(200,169,110,0.1);
+      padding: 2.5rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer__copy {
+      font-size: 0.68rem;
+      color: rgba(122,144,128,0.45);
+      letter-spacing: 0.04em;
+    }
+    .footer__brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.3);
+    }
+
+    /* ─── RESPONSIVO ─── */
+    @media (max-width: 920px) {
+      nav, nav.scrolled { padding: 1.2rem 1.5rem; }
+      .hero__content { padding: 0 1.5rem 4.5rem; }
+      .hero__scroll  { right: 1.5rem; }
+
+      .strip { grid-template-columns: 1fr; }
+      .strip__item { border-right: none; border-bottom: 1px solid rgba(200,169,110,0.12); }
+      .strip__item:last-child { border-bottom: none; }
+
+      .manifesto { padding: 5rem 1.5rem; }
+
+      .lugar { grid-template-columns: 1fr; }
+      .lugar__img { min-height: 280px; order: 1; }
+      .lugar__body { padding: 4rem 1.5rem; order: 2; }
+
+      .espacos { padding: 5rem 1.5rem; }
+      .espacos__grid { grid-template-columns: 1fr; }
+
+      .galeria__head { padding: 0 1.5rem; }
+      .galeria__scroll { padding: 0 1.5rem; }
+
+      .infra { grid-template-columns: 1fr; }
+      .infra__img { min-height: 280px; order: 1; }
+      .infra__body { padding: 4.5rem 1.5rem; order: 2; }
+
+      .valorizacao { padding: 5rem 1.5rem; }
+      .val__grid { grid-template-columns: 1fr; }
+
+      .implantacao { padding: 5rem 1.5rem; }
+      .lotes { grid-template-columns: 1fr; }
+
+      .mapa-section { padding: 5rem 1.5rem; }
+      .mapa-section__head { flex-direction: column; align-items: flex-start; }
+      .mapa-section__sub { text-align: left; max-width: 100%; }
+      .contato { padding: 5rem 1.5rem; }
+
+      footer { flex-direction: column; gap: 0.8rem; text-align: center; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav id="nav">
+    <span class="nav-mark">Gramado · Mato Queimado</span>
+    <a href="#contato" class="nav-btn">Consultar valores</a>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero__bg" id="heroBg"></div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <span class="hero__eyebrow">Loteamento Privativo · Gramado, RS</span>
+      <h1 class="hero__title">
+        Gramado guardou<br>
+        <em>um lugar para você.</em>
+      </h1>
+      <p class="hero__sub">
+        38 terrenos dentro de mais de 22 mil m² de mata nativa preservada.
+        Poucos endereços. Uma escolha definitiva.
+      </p>
+    </div>
+    <div class="hero__scroll">
+      <span>Explorar</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ─── STRIP DE NÚMEROS ─── -->
+  <div class="strip">
+    <div class="strip__item fade-up">
+      <div class="strip__num">38</div>
+      <span class="strip__label">Terrenos privativos</span>
+    </div>
+    <div class="strip__item fade-up" style="transition-delay:.1s">
+      <div class="strip__num">22 mil<small style="font-size:45%;vertical-align:middle"> m²</small></div>
+      <span class="strip__label">de área verde preservada</span>
+    </div>
+    <div class="strip__item fade-up" style="transition-delay:.2s">
+      <div class="strip__num">800<small style="font-size:45%;vertical-align:middle"> m²</small></div>
+      <span class="strip__label">a partir de</span>
+    </div>
+  </div>
+
+  <!-- ─── MANIFESTO ─── -->
+  <div class="manifesto">
+    <p class="manifesto__text fade-up">
+      Não é um loteamento comum.<br>
+      É o fim de semana que vira rotina,<br>
+      o <em>ar de Gramado</em> que se torna endereço,<br>
+      e o investimento que o tempo vai provar.
+    </p>
+  </div>
+
+  <!-- ─── O LUGAR ─── -->
+  <section class="lugar">
+    <div class="lugar__img">
+      <img src="./fotos-folia/rhead-celular.png" alt="Vista aérea do empreendimento em Gramado">
+    </div>
+    <div class="lugar__body">
+      <span class="label">Localização</span>
+      <h2 class="lugar__title fade-up">
+        Perto de tudo.<br>
+        <em>Longe do barulho.</em>
+      </h2>
+      <p class="lugar__text fade-up">
+        Localizado em Mato Queimado, Gramado — estrategicamente entre o centro histórico
+        da cidade e a futura centralidade que se forma ao norte, com acesso direto à Serra
+        e ao futuro Club Med. Via frontal livre de congestionamentos.
+      </p>
+      <ul class="lugar__list fade-up">
+        <li>Próximo ao futuro Club Med Gramado</li>
+        <li>Acesso direto ao centro de Gramado</li>
+        <li>Rota para Canela e Parque do Caracol</li>
+        <li>Comércio, escolas e serviços nas proximidades</li>
+        <li>Saída rápida para Caxias do Sul e novo aeroporto</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─── ESPAÇOS COLETIVOS ─── -->
+  <section class="espacos">
+    <div class="espacos__head fade-up">
+      <span class="label">Espaços Coletivos</span>
+      <h2 class="espacos__title">
+        O clube que vem<br>
+        <em>com o terreno.</em>
+      </h2>
+    </div>
+    <div class="espacos__grid">
+      <div class="espaco fade-up">
+        <div class="espaco__n">01</div>
+        <div class="espaco__name">Praça Formal</div>
+        <div class="espaco__desc">Paisagismo curado com a identidade do bairro</div>
+      </div>
+      <div class="espaco fade-up" style="transition-delay:.05s">
+        <div class="espaco__n">02</div>
+        <div class="espaco__name">Jogo de Bocha</div>
+        <div class="espaco__desc">Área de convivência com mesas de jogos ao ar livre</div>
+      </div>
+      <div class="espaco fade-up" style="transition-delay:.1s">
+        <div class="espaco__n">03</div>
+        <div class="espaco__name">Área de Esportes</div>
+        <div class="espaco__desc">Ping-pong e atividades integradas à natureza</div>
+      </div>
+      <div class="espaco fade-up" style="transition-delay:.15s">
+        <div class="espaco__n">04</div>
+        <div class="espaco__name">Lago Sensorial</div>
+        <div class="espaco__desc">Espelho d'água com flora nativa e espaço de contemplação</div>
+      </div>
+      <div class="espaco fade-up" style="transition-delay:.2s">
+        <div class="espaco__n">05</div>
+        <div class="espaco__name">Deck sobre a Água</div>
+        <div class="espaco__desc">Plataforma suspensa com vista para o lago e a mata</div>
+      </div>
+      <div class="espaco fade-up" style="transition-delay:.25s">
+        <div class="espaco__n">06</div>
+        <div class="espaco__name">Beach Tennis & Bike</div>
+        <div class="espaco__desc">Quadra poliesportiva e ciclovia integrada ao conjunto</div>
+      </div>
+      <div class="espaco fade-up" style="transition-delay:.3s">
+        <div class="espaco__n">07</div>
+        <div class="espaco__name">Playground Natural</div>
+        <div class="espaco__desc">Espaço de lazer para crianças integrado à natureza</div>
+      </div>
+      <div class="espaco fade-up" style="transition-delay:.35s">
+        <div class="espaco__n">08</div>
+        <div class="espaco__name">Estufa Biofílica</div>
+        <div class="espaco__desc">Conexão sensorial com a natureza em ambiente controlado</div>
+      </div>
+      <div class="espaco fade-up" style="transition-delay:.4s">
+        <div class="espaco__n">09</div>
+        <div class="espaco__name">Alameda de Araucárias</div>
+        <div class="espaco__desc">Paisagismo interno com a árvore símbolo da Serra Gaúcha</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GALERIA ─── -->
+  <section class="galeria">
+    <div class="galeria__head">
+      <span class="label" style="color:var(--muted)">Visuais</span>
+      <h2 class="galeria__title">O cenário da sua história.</h2>
+    </div>
+    <div class="galeria__scroll" id="galeria">
+      <div class="galeria__item">
+        <img src="./fotos-folia/5.png" alt="Área de convivência já implantada">
+      </div>
+      <div class="galeria__item">
+        <img src="./fotos-folia/rhead-celular.png" alt="Vista aérea do empreendimento">
+      </div>
+      <div class="galeria__item">
+        <img src="./fotos-folia/4.png" alt="Rua pavimentada com paralelepípedos">
+      </div>
+      <div class="galeria__item">
+        <img src="./fotos-folia/6.png" alt="Rua arborizada com araucárias">
+      </div>
+      <div class="galeria__item">
+        <img src="./fotos-folia/2.png" alt="Vista aérea panorâmica com mata nativa">
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── INFRAESTRUTURA ─── -->
+  <section class="infra">
+    <div class="infra__body">
+      <span class="label">Infraestrutura</span>
+      <h2 class="infra__title fade-up">
+        Pronto para receber<br>
+        <em>a sua obra.</em>
+      </h2>
+      <p class="infra__text fade-up">
+        Enquanto o mercado vende promessas, aqui a infraestrutura já avança.
+        Você chega com o terreno preparado, a rua pavimentada e a energia instalada —
+        sem surpresas, sem espera desnecessária.
+      </p>
+      <div class="progress-list fade-up">
+        <div>
+          <div class="prog__head">
+            <span class="prog__name">Terraplanagem</span>
+            <span class="prog__pct">100%</span>
+          </div>
+          <div class="prog__bar"><div class="prog__fill" style="--w:100%"></div></div>
+        </div>
+        <div>
+          <div class="prog__head">
+            <span class="prog__name">Rede Elétrica &amp; Iluminação</span>
+            <span class="prog__pct">100%</span>
+          </div>
+          <div class="prog__bar"><div class="prog__fill" style="--w:100%"></div></div>
+        </div>
+        <div>
+          <div class="prog__head">
+            <span class="prog__name">Pavimentação</span>
+            <span class="prog__pct">90%</span>
+          </div>
+          <div class="prog__bar"><div class="prog__fill" style="--w:90%"></div></div>
+        </div>
+        <div>
+          <div class="prog__head">
+            <span class="prog__name">Paisagismo</span>
+            <span class="prog__pct">45%</span>
+          </div>
+          <div class="prog__bar"><div class="prog__fill" style="--w:45%"></div></div>
+        </div>
+        <div>
+          <div class="prog__head">
+            <span class="prog__name">Arborização</span>
+            <span class="prog__pct">20%</span>
+          </div>
+          <div class="prog__bar"><div class="prog__fill" style="--w:20%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="infra__img">
+      <img src="./fotos-folia/4.png" alt="Rua pavimentada com paralelepípedos — obra real">
+    </div>
+  </section>
+
+  <!-- ─── VALORIZAÇÃO ─── -->
+  <section class="valorizacao">
+    <span class="label" style="display:block;margin-bottom:1.4rem">Valorização</span>
+    <h2 class="val__title fade-up">
+      A Serra Gaúcha valoriza<br>
+      <em>quem acredita cedo.</em>
+    </h2>
+    <p class="val__sub fade-up">
+      Gramado não é tendência — é destino consolidado.
+      Com o avanço do turismo de alto padrão e a chegada de grandes empreendimentos,
+      a região acumula valorização consistente ano após ano.
+    </p>
+    <div class="val__grid">
+      <div class="val__card fade-up">
+        <div class="val__num">13<small style="font-size:55%">%</small></div>
+        <div class="val__desc">Valorização média ao ano<br>nos imóveis de Gramado</div>
+      </div>
+      <div class="val__card fade-up" style="transition-delay:.1s">
+        <div class="val__num">6M<small style="font-size:55%">+</small></div>
+        <div class="val__desc">Turistas recebidos<br>por Gramado anualmente</div>
+      </div>
+      <div class="val__card fade-up" style="transition-delay:.2s">
+        <div class="val__num">R$3<small style="font-size:45%">bi</small></div>
+        <div class="val__desc">Em novos investimentos<br>previstos na região até 2028</div>
+      </div>
+    </div>
+    <p class="val__note">*Dados baseados em índices do mercado imobiliário da Serra Gaúcha. Fontes disponíveis sob consulta.</p>
+  </section>
+
+  <!-- ─── IMPLANTAÇÃO ─── -->
+  <section class="implantacao">
+    <div class="implantacao__inner">
+      <div class="implantacao__head fade-up">
+        <span class="label" style="color:var(--muted)">Implantação</span>
+        <h2 class="implantacao__title">Escolha o seu cantinho.</h2>
+        <p class="implantacao__sub">
+          Terrenos de 800 m² a 5.200 m², distribuídos em quadras com acesso independente
+          e vista privilegiada para as áreas verdes.
+        </p>
+      </div>
+      <div class="planta fade-up">
+        <img src="./folia-assets/6.png" alt="Planta de implantação do loteamento">
+      </div>
+      <div class="lotes">
+        <div class="lote-tag">
+          <div>
+            <div class="lote-tag__size">800 m²</div>
+            <div class="lote-tag__label">Lotes de entrada</div>
+          </div>
+          <div class="lote-tag__label">Quadras C, D, E, F, G</div>
+        </div>
+        <div class="lote-tag">
+          <div>
+            <div class="lote-tag__size">até 5.200 m²</div>
+            <div class="lote-tag__label">Lotes premium</div>
+          </div>
+          <div class="lote-tag__label">Disponibilidade limitada</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MAPA DO EMPREENDIMENTO ─── -->
+  <section class="mapa-section">
+    <div class="mapa-section__inner">
+      <div class="mapa-section__head fade-up">
+        <div>
+          <span class="label">Onde fica</span>
+          <h2 class="mapa-section__title">
+            Mato Queimado,<br>
+            <em>Gramado.</em>
+          </h2>
+        </div>
+        <p class="mapa-section__sub">
+          Entre o centro histórico e a nova centralidade da cidade —
+          próximo ao futuro Club Med e às principais vias de acesso da Serra.
+        </p>
+      </div>
+      <img class="mapa-img fade-up" src="./folia-assets/imagem-mapa-folia.avif" alt="Mapa de localização do empreendimento em Gramado">
+      <div class="mapa-tags fade-up">
+        <span class="mapa-tag">Centro de Gramado</span>
+        <span class="mapa-tag">Futuro Club Med</span>
+        <span class="mapa-tag">Canela & Parque do Caracol</span>
+        <span class="mapa-tag">Acesso para Caxias do Sul</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTATO ─── -->
+  <section class="contato-wrap" id="contato">
+    <div class="contato">
+      <div>
+        <span class="label">Fale com a gente</span>
+        <h2 class="contato__title fade-up">
+          Quer saber<br>
+          <em>o valor?</em>
+        </h2>
+        <p class="contato__text fade-up">
+          Valores e condições exclusivos sob consulta.<br>
+          Atendimento personalizado — sem pressão, sem roteiro de vendas.<br>
+          Só uma conversa franca sobre o melhor investimento que você pode fazer em Gramado.
+        </p>
+        <a class="wa-btn fade-up"
+           href="https://wa.me/5554991160665?text=Ol%C3%A1!%20Tenho%20interesse%20no%20loteamento%20privativo%20em%20Gramado%20e%20gostaria%20de%20saber%20mais."
+           target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Conversar pelo WhatsApp
+        </a>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <span class="footer__copy">© 2026 · Loteamento Privativo em Gramado · Todos os direitos reservados</span>
+    <span class="footer__brand">Gramado · RS</span>
+  </footer>
+
+  <!-- ─── SCRIPTS ─── -->
+  <script>
+    // Nav ao scrollar
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Parallax suave no hero
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('scroll', () => {
+      heroBg.style.transform = `scale(1.06) translateY(${window.scrollY * 0.22}px)`;
+    }, { passive: true });
+
+    // Fade-up ao rolar
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => io.observe(el));
+
+    // Animação das barras de progresso
+    const fills = document.querySelectorAll('.prog__fill');
+    const progIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('go'); progIO.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    fills.forEach(el => progIO.observe(el));
+
+    // Arrastar galeria com o mouse
+    const gallery = document.getElementById('galeria');
+    let down = false, startX, sLeft;
+    gallery.addEventListener('mousedown', e => {
+      down = true; startX = e.pageX - gallery.offsetLeft; sLeft = gallery.scrollLeft;
+    });
+    ['mouseleave','mouseup'].forEach(ev => gallery.addEventListener(ev, () => down = false));
+    gallery.addEventListener('mousemove', e => {
+      if (!down) return;
+      e.preventDefault();
+      gallery.scrollLeft = sLeft - (e.pageX - gallery.offsetLeft - startX) * 1.6;
+    });
+
+  </script>
+</body>
+</html>
